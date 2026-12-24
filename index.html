@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Maitha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 22%, #241023 0%, #100712 58%, #060308 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      font-family: 'Playfair Display', Georgia, serif;
+      position: relative;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(190, 28, 66, 0.24) 0%, rgba(190, 28, 66, 0) 70%);
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      pointer-events: none;
+      animation: pulseGlow 4.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { opacity: 0.6; transform: translateX(-50%) scale(0.96); }
+      to { opacity: 1; transform: translateX(-50%) scale(1.06); }
+    }
+
+    .greeting {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      margin-top: 34px;
+      padding: 0 20px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: revealGreeting 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: 2.3s;
+    }
+
+    .greeting h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.7rem, 7.2vw, 5.2rem);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #fff2f6;
+      text-shadow:
+        0 2px 18px rgba(240, 80, 125, 0.45),
+        0 0 38px rgba(175, 22, 62, 0.35);
+      line-height: 1.06;
+    }
+
+    .greeting p {
+      margin-top: 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: #f4d3de;
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    @keyframes revealGreeting {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 5;
+      width: min(620px, 98vw);
+      height: 555px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      margin-top: auto;
+    }
+
+    .bouquet {
+      position: relative;
+      width: 510px;
+      max-width: 100%;
+      height: 525px;
+      transform-origin: bottom center;
+      opacity: 0;
+      transform: scale(0.9) translateY(28px);
+      animation: bouquetEnter 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bouquetEnter {
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* أوراق خضراء واقعية */
+    .leaf {
+      position: absolute;
+      width: 46px;
+      height: 88px;
+      background:
+        linear-gradient(155deg, rgba(118, 178, 126, 0.45) 0%, rgba(20, 48, 29, 0.1) 55%),
+        linear-gradient(170deg, #3b6e45 0%, #1e4229 68%, #112918 100%);
+      border-radius: 90% 10% 88% 12%;
+      box-shadow:
+        inset 1px 1px 4px rgba(255, 255, 255, 0.18),
+        0 8px 16px rgba(0, 0, 0, 0.45);
+      transform-origin: bottom center;
+      opacity: 0;
+      transform: scale(0.15) rotate(var(--rot));
+      animation: leafOpen 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--delay, 0.6s);
+      z-index: 2;
+    }
+
+    .leaf::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 12%;
+      bottom: 8%;
+      width: 1.5px;
+      background: rgba(155, 210, 160, 0.35);
+      transform: translateX(-50%) rotate(-14deg);
+    }
+
+    @keyframes leafOpen {
+      to {
+        opacity: 1;
+        transform: scale(var(--scale, 1)) rotate(var(--rot));
+      }
+    }
+
+    /* ساق الوردة */
+    .rose-branch {
+      position: absolute;
+      bottom: 148px;
+      left: 50%;
+      width: 7px;
+      height: var(--stem-h, 200px);
+      transform-origin: bottom center;
+      transform: translateX(-50%) rotate(var(--angle, 0deg));
+      z-index: 3;
+    }
+
+    .stem-line {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 0;
+      border-radius: 999px;
+      background: linear-gradient(to top, #142e1c 0%, #295735 65%, #3d754a 100%);
+      box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.45);
+      animation: growStem 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--stem-delay, 0.25s);
+    }
+
+    @keyframes growStem {
+      to { height: 100%; }
+    }
+
+    /* رأس الوردة الواقعي متعدد الطبقات والمتفتح تدريجياً */
+    .rose-head {
+      position: absolute;
+      top: -64px;
+      left: 50%;
+      width: 124px;
+      height: 124px;
+      transform-origin: center center;
+      transform: translateX(-50%) scale(var(--size, 1));
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+    }
+
+    .petal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: 50% 92%;
+      border-radius: 58% 58% 32% 32% / 84% 84% 16% 16%;
+      background:
+        radial-gradient(ellipse at 36% 22%, var(--p-highlight) 0%, var(--p-mid) 52%, var(--p-shadow) 100%);
+      box-shadow:
+        inset 0 -8px 12px rgba(25, 0, 8, 0.52),
+        inset 0 2px 5px rgba(255, 235, 240, 0.22),
+        0 4px 10px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translate(-50%, -92%) rotate(var(--r)) scale(0.22);
+      animation: unfoldPetal var(--dur, 1.35s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--p-delay, 0.9s);
+    }
+
+    /* انحناء حافة البتلة للخارج عند التفتح */
+    .petal::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 12%;
+      right: 12%;
+      height: 22%;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, rgba(255, 245, 248, 0.22), transparent);
+      pointer-events: none;
+    }
+
+    @keyframes unfoldPetal {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -92%) rotate(calc(var(--r) - 10deg)) scale(0.22);
+      }
+      65% {
+        opacity: 1;
+        transform: translate(-50%, -92%) rotate(calc(var(--r) + 2deg)) scale(calc(var(--final-s, 1) * 1.03));
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -92%) rotate(var(--r)) scale(var(--final-s, 1));
+      }
+    }
+
+    /* قلب الوردة اللولبي المتفتح */
+    .rose-bud-center {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      top: 50%;
+      left: 50%;
+      border-radius: 52% 48% 46% 54% / 58% 42% 58% 42%;
+      background:
+        radial-gradient(circle at 30% 25%, var(--p-highlight) 0%, var(--p-mid) 55%, var(--p-shadow) 100%);
+      box-shadow:
+        inset -4px -5px 9px rgba(18, 0, 6, 0.68),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.18),
+        0 3px 8px rgba(0, 0, 0, 0.4);
+      z-index: 20;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.3);
+      animation: centerOpen 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--center-delay, 0.85s);
+    }
+
+    .rose-bud-center::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 65% 35% 55% 45% / 45% 65% 35% 55%;
+      border-top: 2.5px solid var(--p-shadow);
+      border-left: 2px solid var(--p-shadow);
+      opacity: 0.85;
+    }
+
+    @keyframes centerOpen {
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    /* درجات ألوان طبيعية للورود */
+    .rose-deep-red {
+      --p-highlight: #e84a6d;
+      --p-mid: #a81032;
+      --p-shadow: #4c0313;
+    }
+
+    .rose-velvet-crimson {
+      --p-highlight: #f26484;
+      --p-mid: #be193e;
+      --p-shadow: #590518;
+    }
+
+    .rose-antique-rose {
+      --p-highlight: #f7c2cf;
+      --p-mid: #d66d88;
+      --p-shadow: #782b41;
+    }
+
+    .rose-warm-blush {
+      --p-highlight: #ffe1e8;
+      --p-mid: #e895aa;
+      --p-shadow: #8f3f55;
+    }
+
+    /* غلاف الباقة الورقي والشريط */
+    .wrapper-back {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 186px solid transparent;
+      border-right: 186px solid transparent;
+      border-top: 245px solid #cbb096;
+      z-index: 2;
+      filter: brightness(0.75);
+    }
+
+    .wrapper-front {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 168px solid transparent;
+      border-right: 168px solid transparent;
+      border-top: 224px solid #efe0d1;
+      z-index: 12;
+      filter: drop-shadow(0 -6px 14px rgba(0, 0, 0, 0.4));
+    }
+
+    .ribbon-knot {
+      position: absolute;
+      bottom: 112px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ribbon-loop {
+      width: 48px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e05277 0%, #9e193d 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    }
+
+    .ribbon-loop.left { transform: rotate(-18deg) translateX(4px); }
+    .ribbon-loop.right { transform: rotate(18deg) translateX(-4px); }
+
+    .ribbon-center {
+      position: absolute;
+      width: 24px;
+      height: 26px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #eb6789 0%, #8c1334 100%);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+
+    .ribbon-tail {
+      position: absolute;
+      top: 16px;
+      width: 15px;
+      height: 74px;
+      background: linear-gradient(180deg, #b51f47 0%, #6e0b26 100%);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+      z-index: 13;
+    }
+
+    .ribbon-tail.left {
+      left: calc(50% - 15px);
+      transform: rotate(16deg);
+      transform-origin: top center;
+    }
+
+    .ribbon-tail.right {
+      left: calc(50% + 1px);
+      transform: rotate(-16deg);
+      transform-origin: top center;
+    }
+
+    @media (max-width: 540px) {
+      .scene {
+        height: 485px;
+      }
+      .bouquet {
+        width: 390px;
+        height: 455px;
+        transform: scale(0.84) translateY(28px);
+      }
+      @keyframes bouquetEnter {
+        to {
+          opacity: 1;
+          transform: scale(0.84) translateY(0);
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworksCanvas"></canvas>
+  <div class="ambient-glow"></div>
+
+  <div class="greeting">
+    <h1>Happy Birthday Maitha</h1>
+    <p>Wishing you endless grace and joy — from Maryam</p>
+  </div>
+
+  <div class="scene">
+    <div class="bouquet" id="bouquet">
+      <div class="wrapper-back"></div>
+
+      <!-- أوراق خضراء -->
+      <div class="leaf" style="bottom: 220px; left: 110px; --rot: -54deg; --scale: 1.15; --delay: 0.55s;"></div>
+      <div class="leaf" style="bottom: 252px; left: 145px; --rot: -34deg; --scale: 1.08; --delay: 0.65s;"></div>
+      <div class="leaf" style="bottom: 274px; left: 200px; --rot: -15deg; --scale: 1.12; --delay: 0.72s;"></div>
+      <div class="leaf" style="bottom: 274px; left: 260px; --rot: 15deg; --scale: 1.12; --delay: 0.72s;"></div>
+      <div class="leaf" style="bottom: 252px; left: 315px; --rot: 34deg; --scale: 1.08; --delay: 0.65s;"></div>
+      <div class="leaf" style="bottom: 220px; left: 350px; --rot: 54deg; --scale: 1.15; --delay: 0.55s;"></div>
+
+      <!-- باقة كبيرة من الورود المتفتحة -->
+      <div class="rose-branch" style="--angle: 0deg; --stem-h: 258px; --stem-delay: 0.2s;">
+        <div class="stem-line" style="--stem-delay: 0.2s;"></div>
+        <div class="rose-head rose-deep-red" style="--size: 1.2; --base-delay: 0.85s;"></div>
+      </div>
+
+      <div class="rose-branch" style="--angle: -15deg; --stem-h: 236px; --stem-delay: 0.3s;">
+        <div class="stem-line" style="--stem-delay: 0.3s;"></div>
+        <div class="rose-head rose-antique-rose" style="--size: 1.08; --base-delay: 1.0s;"></div>
+      </div>
+
+      <div class="rose-branch" style="--angle: 15deg; --stem-h: 236px; --stem-delay: 0.3s;">
+        <div class="stem-line" style="--stem-delay: 0.3s;"></div>
+        <div class="rose-head rose-velvet-crimson" style="--size: 1.08; --base-delay: 1.05s;"></div>
+      </div>
+
+      <div class="rose-branch" style="--angle: -29deg; --stem-h: 212px; --stem-delay: 0.4s;">
+        <div class="stem-line" style="--stem-delay: 0.4s;"></div>
+        <div class="rose-head rose-warm-blush" style="--size: 1.0; --base-delay: 1.15s;"></div>
+      </div>
+
+      <div class="rose-branch" style="--angle: 29deg; --stem-h: 212px; --stem-delay: 0.4s;">
+        <div class="stem-line" style="--stem-delay: 0.4s;"></div>
+        <div class="rose-head rose-antique-rose" style="--size: 1.0; --base-delay: 1.2s;"></div>
+      </div>
+
+      <div class="rose-branch" style="--angle: -43deg; --stem-h: 184px; --stem-delay: 0.5s;">
+        <div class="stem-line" style="--stem-delay: 0.5s;"></div>
+        <div class="rose-head rose-deep-red" style="--size: 0.92; --base-delay: 1.3s;"></div>
+      </div>
+
+      <div class="rose-branch" style="--angle: 43deg; --stem-h: 184px; --stem-delay: 0.5s;">
+        <div class="stem-line" style="--stem-delay: 0.5s;"></div>
+        <div class="rose-head rose-warm-blush" style="--size: 0.92; --base-delay: 1.35s;"></div>
+      </div>
+
+      <div class="rose-branch" style="--angle: -8deg; --stem-h: 194px; --stem-delay: 0.45s;">
+        <div class="stem-line" style="--stem-delay: 0.45s;"></div>
+        <div class="rose-head rose-velvet-crimson" style="--size: 0.98; --base-delay: 1.25s;"></div>
+      </div>
+
+      <div class="rose-branch" style="--angle: 8deg; --stem-h: 194px; --stem-delay: 0.45s;">
+        <div class="stem-line" style="--stem-delay: 0.45s;"></div>
+        <div class="rose-head rose-deep-red" style="--size: 0.98; --base-delay: 1.3s;"></div>
+      </div>
+
+      <div class="wrapper-front"></div>
+
+      <div class="ribbon-tail left"></div>
+      <div class="ribbon-tail right"></div>
+      <div class="ribbon-knot">
+        <div class="ribbon-loop left"></div>
+        <div class="ribbon-center"></div>
+        <div class="ribbon-loop right"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // بناء وردة واقعية بـ 3 حلقات بتلات متفتحة من القلب إلى الخارج
+    function buildRealisticRose(head) {
+      const baseDelay = parseFloat(getComputedStyle(head).getPropertyValue('--base-delay')) || 0.9;
+
+      const rings = [
+        { count: 5, width: 32, height: 38, radiusScale: 0.72, zIndex: 14, offsetDeg: 18, stepDelay: 0.06 },
+        { count: 6, width: 42, height: 50, radiusScale: 0.92, zIndex: 10, offsetDeg: 0,  stepDelay: 0.07 },
+        { count: 7, width: 52, height: 60, radiusScale: 1.06, zIndex: 6,  offsetDeg: 25, stepDelay: 0.08 }
+      ];
+
+      rings.forEach((ring, ringIdx) => {
+        for (let i = 0; i < ring.count; i++) {
+          const angle = (360 / ring.count) * i + ring.offsetDeg;
+          const petal = document.createElement('div');
+          petal.className = 'petal';
+          petal.style.width = `${ring.width}px`;
+          petal.style.height = `${ring.height}px`;
+          petal.style.zIndex = ring.zIndex;
+          petal.style.setProperty('--r', `${angle}deg`);
+          petal.style.setProperty('--final-s', `${ring.radiusScale}`);
+          petal.style.setProperty('--dur', `${1.25 + ringIdx * 0.14}s`);
+          petal.style.setProperty('--p-delay', `${(baseDelay + ringIdx * 0.22 + i * ring.stepDelay).toFixed(2)}s`);
+          head.appendChild(petal);
+        }
+      });
+
+      const core = document.createElement('div');
+      core.className = 'rose-bud-center';
+      core.style.setProperty('--center-delay', `${(baseDelay - 0.05).toFixed(2)}s`);
+      head.appendChild(core);
+    }
+
+    document.querySelectorAll('.rose-head').forEach(buildRealisticRose);
+
+    // ألعاب نارية في الخلفية
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const rockets = [];
+    const sparks = [];
+    const palettes = [
+      ['#ff7eb3', '#ff758c', '#ffd1dc'],
+      ['#ffe29f', '#ffa99f', '#ff719a'],
+      ['#fbc2eb', '#e2b0ff', '#ffffff'],
+      ['#ff9a9e', '#fecfef', '#ffdde1']
+    ];
+
+    class Rocket {
+      constructor() {
+        this.x = Math.random() * canvas.width * 0.82 + canvas.width * 0.09;
+        this.y = canvas.height + 10;
+        this.targetY = Math.random() * (canvas.height * 0.34) + canvas.height * 0.07;
+        this.speed = Math.random() * 2.2 + 5.2;
+        this.palette = palettes[Math.floor(Math.random() * palettes.length)];
+        this.trail = [];
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y, alpha: 0.75 });
+        if (this.trail.length > 7) this.trail.shift();
+        this.y -= this.speed;
+        this.speed *= 0.985;
+
+        if (this.y <= this.targetY || this.speed < 1.8) {
+          this.explode();
+          return false;
+        }
+        return true;
+      }
+
+      draw() {
+        this.trail.forEach((pt, idx) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, Math.max(1, idx * 0.42), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 225, 238, ${pt.alpha * (idx / this.trail.length)})`;
+          ctx.fill();
+        });
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff5f8';
+        ctx.fill();
+      }
+
+      explode() {
+        const count = 46;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const velocity = Math.random() * 3.5 + 1.3;
+          const color = this.palette[i % this.palette.length];
+          sparks.push(new Spark(this.x, this.y, Math.cos(angle) * velocity, Math.sin(angle) * velocity, color));
+        }
+      }
+    }
+
+    class Spark {
+      constructor(x, y, vx, vy, color) {
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.color = color;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.014 + 0.012;
+        this.gravity = 0.042;
+        this.size = Math.random() * 2.1 + 1.3;
+      }
+
+      update() {
+        this.vx *= 0.975;
+        this.vy = this.vy * 0.975 + this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+        return this.alpha > 0;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    let frameCount = 0;
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      frameCount++;
+      if (frameCount % 50 === 0 && rockets.length < 4) {
+        rockets.push(new Rocket());
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        rockets[i].draw();
+        if (!rockets[i].update()) {
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        sparks[i].draw();
+        if (!sparks[i].update()) {
+          sparks.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    setTimeout(() => {
+      rockets.push(new Rocket());
+    }, 1600);
+
+    animate();
+  </script>
+</body>
+</html>
